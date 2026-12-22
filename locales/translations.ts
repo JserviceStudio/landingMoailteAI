@@ -122,6 +122,8 @@ export const translations = {
     },
     download: {
       title: "GÉREZ. SIMPLEMENT.",
+      more_options: "Plus d’options",
+      android_arm32_option: "Ancien téléphone (version 32 bits)",
       desc: "Rejoignez les administrateurs Hotspot qui font confiance à MikhmoAI.",
       arch_arm64: "Android — ARM64",
       arch_arm64_desc: "v3.4.0 — 4 Go RAM ou plus (Recommandé)",
@@ -274,6 +276,8 @@ export const translations = {
     },
     download: {
       title: "MANAGE. SIMPLY.",
+      more_options: "More options",
+      android_arm32_option: "Older phone (32-bit version)",
       desc: "Join the hotspot administrators who trust MikhmoAI.",
       arch_arm64: "Android — ARM64",
       arch_arm64_desc: "v3.4.0 — 4 GB RAM or more (Recommended)",
@@ -426,6 +430,8 @@ export const translations = {
     },
     download: {
       title: "PAMAHALAAN. SIMPLE.",
+      more_options: "Higit pang mga opsyon",
+      android_arm32_option: "Lumang telepono (32-bit na bersyon)",
       desc: "Sumali sa mga hotspot administrator na nagtitiwala sa MikhmoAI.",
       arch_arm64: "Android — ARM64",
       arch_arm64_desc: "v3.4.0 — 4 GB RAM o higit pa (Inirerekomenda)",
@@ -578,6 +584,8 @@ export const translations = {
     },
     download: {
       title: "KELOLA. SEDERHANA.",
+      more_options: "Opsi lainnya",
+      android_arm32_option: "Ponsel lama (versi 32-bit)",
       desc: "Bergabunglah dengan administrator hotspot yang mempercayai MikhmoAI.",
       arch_arm64: "Android — ARM64",
       arch_arm64_desc: "v3.4.0 — 4 GB RAM atau lebih (Direkomendasikan)",

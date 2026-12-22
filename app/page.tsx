@@ -30,20 +30,14 @@ import { useState } from "react";
 import ApkInstallModal from "@/components/ui/ApkInstallModal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import DesktopDownloadModal from "@/components/ui/DesktopDownloadModal";
-import MobileDownloadModal from "@/components/ui/MobileDownloadModal";
 import { GlobalImpact } from "@/components/analytics/GlobalImpact";
 
 export default function Home() {
   const { t } = useTranslation();
   const [isApkModalOpen, setIsApkModalOpen] = useState(false);
   const [isDesktopModalOpen, setIsDesktopModalOpen] = useState(false);
-  const [isMobileModalOpen, setIsMobileModalOpen] = useState(false);
-
-  const startMobileDownload = (arch: "arm64" | "arm32") => {
-    setIsMobileModalOpen(false);
-    setIsApkModalOpen(true);
-    window.location.href = `/api/download/latest?arch=${arch}`;
-  };
+  const [showHeroArm32, setShowHeroArm32] = useState(false);
+  const [showDownloadArm32, setShowDownloadArm32] = useState(false);
 
   return (
     <MainLayout>
@@ -99,16 +93,19 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-4 pt-6" role="group" aria-label="Primary actions">
-            {/* Un seul point d’entrée Mobile, puis choix ARM64 / ARM32 */}
-            <button
-              type="button"
-              onClick={() => setIsMobileModalOpen(true)}
-              className="mobile-touch group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-foreground px-8 py-4 text-center text-lg font-black text-background shadow-[0_24px_48px_-12px_rgba(0,0,0,0.4)] transition-[transform,opacity,box-shadow] hover:-translate-y-1 hover:opacity-90 hover:shadow-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 sm:w-auto sm:px-10 sm:py-5 lg:px-12 lg:py-6 lg:text-2xl"
-              aria-label="Télécharger MikhmoAI Mobile pour Android"
-            >
-              <Smartphone className="h-6 w-6 transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />
-              Télécharger Mobile
-            </button>
+            <div className="flex w-full flex-col items-center gap-2 sm:w-auto">
+              <a
+                href="/api/download/latest?arch=arm64"
+                onClick={() => setIsApkModalOpen(true)}
+                className="mobile-touch group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-foreground px-8 py-4 text-center text-lg font-black text-background shadow-[0_24px_48px_-12px_rgba(0,0,0,0.4)] transition-[transform,opacity,box-shadow] hover:-translate-y-1 hover:opacity-90 hover:shadow-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 sm:w-auto sm:px-10 sm:py-5 lg:px-12 lg:py-6 lg:text-2xl"
+                aria-label="Télécharger MikhmoAI Mobile pour Android"
+              >
+                <Smartphone className="h-6 w-6 transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />
+                Télécharger Mobile
+              </a>
+              <button type="button" onClick={() => setShowHeroArm32(!showHeroArm32)} aria-expanded={showHeroArm32} className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground">{t("download.more_options")}</button>
+              {showHeroArm32 && <a href="/api/download/latest?arch=arm32" onClick={() => setIsApkModalOpen(true)} className="text-xs text-muted-foreground hover:text-foreground">{t("download.android_arm32_option")}</a>}
+            </div>
 
             {/* Un seul point d’entrée Desktop, puis choix Windows / Linux */}
             <button
@@ -794,22 +791,25 @@ export default function Home() {
               <span className="mt-2 block text-[10px] font-bold uppercase leading-none tracking-wider opacity-50">DMG / PKG · dernière version</span>
             </motion.a>
 
-            {/* Android Mobile : le choix d’architecture se fait dans le popup. */}
-            <motion.button
-              type="button"
-              onClick={() => setIsMobileModalOpen(true)}
-              whileHover={{ scale: 1.03, y: -4 }}
-              whileTap={{ scale: 0.98 }}
-              className="mobile-touch w-full cursor-pointer rounded-[2.5rem] bg-white px-8 py-6 font-black text-black shadow-[0_30px_60px_-15px_rgba(255,255,255,0.4)] transition-[transform,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 sm:px-10 sm:py-8"
-              aria-label="Télécharger MikhmoAI Mobile pour Android"
-            >
-              <span className="block text-xs font-black uppercase leading-none tracking-[0.3em] opacity-40">Android Mobile</span>
-              <span className="mt-2 flex items-center justify-center gap-2.5 text-2xl tracking-tighter sm:text-3xl lg:text-4xl">
-                <Smartphone className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true" />
-                Télécharger
-              </span>
-              <span className="mt-2 block text-[10px] font-bold uppercase leading-none tracking-wider opacity-30">Choix ARM64 ou ARM32</span>
-            </motion.button>
+            <div className="flex w-full flex-col items-center gap-2">
+              <motion.a
+                href="/api/download/latest?arch=arm64"
+                onClick={() => setIsApkModalOpen(true)}
+                whileHover={{ scale: 1.03, y: -4 }}
+                whileTap={{ scale: 0.98 }}
+                className="mobile-touch w-full cursor-pointer rounded-[2.5rem] bg-white px-8 py-6 font-black text-black shadow-[0_30px_60px_-15px_rgba(255,255,255,0.4)] transition-[transform,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 sm:px-10 sm:py-8"
+                aria-label="Télécharger MikhmoAI Mobile pour Android"
+              >
+                <span className="block text-xs font-black uppercase leading-none tracking-[0.3em] opacity-40">Android Mobile</span>
+                <span className="mt-2 flex items-center justify-center gap-2.5 text-2xl tracking-tighter sm:text-3xl lg:text-4xl">
+                  <Smartphone className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true" />
+                  Télécharger
+                </span>
+                <span className="mt-2 block text-[10px] font-bold uppercase leading-none tracking-wider opacity-30">ARM64 · téléphone récent</span>
+              </motion.a>
+              <button type="button" onClick={() => setShowDownloadArm32(!showDownloadArm32)} aria-expanded={showDownloadArm32} className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground">{t("download.more_options")}</button>
+              {showDownloadArm32 && <a href="/api/download/latest?arch=arm32" onClick={() => setIsApkModalOpen(true)} className="text-xs text-muted-foreground hover:text-foreground">{t("download.android_arm32_option")}</a>}
+            </div>
 
             {/* Boutique / Activation de licence */}
             <motion.a
@@ -867,7 +867,6 @@ export default function Home() {
       </MotionSection>
       <ApkInstallModal isOpen={isApkModalOpen} onClose={() => setIsApkModalOpen(false)} />
       <DesktopDownloadModal isOpen={isDesktopModalOpen} onClose={() => setIsDesktopModalOpen(false)} />
-      <MobileDownloadModal isOpen={isMobileModalOpen} onClose={() => setIsMobileModalOpen(false)} onSelect={startMobileDownload} />
     </MainLayout>
   );
 }
