@@ -1,50 +1,53 @@
 import { NextResponse } from "next/server";
+import { executePublicTool, MCP_INSTRUCTIONS, MCP_PROTOCOL_VERSION, MCP_SERVER_NAME, MCP_SERVER_VERSION, publicMcpTools } from "@/lib/public-mcp";
 
-const tools = [
-  { name: "get_site_overview", title: "Get MikhmoAI site overview", description: "Return official MikhmoAI business, product and contact information.", inputSchema: { type: "object", properties: {} } },
-  { name: "list_downloads", title: "List MikhmoAI downloads", description: "Return official download pages and platform links.", inputSchema: { type: "object", properties: { platform: { type: "string", enum: ["android", "windows", "linux", "mac", "all"] } } } },
-];
-
-const overview = {
-  name: "MikhmoAI",
-  publisher: "J+Services / Moailte Studio",
-  description: "MikroTik Hotspot and Monitoring with AI for Hotspot, RADIUS, VPN, vouchers, monitoring and Mobile Money sales.",
-  website: "https://mikhmoai.com/",
-  products: ["MikhmoAI", "MikhmonV8", "TiketMOMO", "Starlink monitoring"],
-  contact: { email: "justemoailtepro@gmail.com", whatsapp: "https://wa.me/22941438405" },
-};
-
-const downloads = [
-  { platform: "android", name: "MikhmoAI Android", url: "https://mikhmoai.com/downloads#android" },
-  { platform: "windows", name: "MikhmoAI Windows", url: "https://mikhmoai.com/downloads" },
-  { platform: "linux", name: "MikhmoAI Linux", url: "https://mikhmoai.com/downloads" },
-  { platform: "mac", name: "MikhmoAI Mac PWA", url: "https://app.mikhmo.tech" },
-];
-
+const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, MCP-Protocol-Version" };
 const json = (id: string | number | null, result: unknown) => ({ jsonrpc: "2.0", id, result });
-const error = (id: string | number | null, message: string) => ({ jsonrpc: "2.0", id, error: { code: -32601, message } });
-const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Mcp-Session-Id" };
+const rpcError = (id: string | number | null, code: number, message: string) => ({ jsonrpc: "2.0", id, error: { code, message } });
+const isValidId = (id: unknown): id is string | number | null => id === null || typeof id === "string" || (typeof id === "number" && Number.isFinite(id));
 
-export async function OPTIONS() { return new NextResponse(null, { status: 204, headers: cors }); }
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204, headers: cors });
+}
 
-export async function GET() { return NextResponse.json({ name: "com.mikhmoai/website", version: "1.0.0", capabilities: { tools: {} } }, { headers: cors }); }
+export async function GET() {
+  return NextResponse.json({ name: MCP_SERVER_NAME, version: MCP_SERVER_VERSION, capabilities: { tools: { listChanged: false } } }, { headers: cors });
+}
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null) as { id?: string | number; method?: string; params?: { name?: string; arguments?: Record<string, unknown> } } | null;
-  const id = body?.id ?? null;
-  let response: unknown;
-  if (!body?.method) response = error(id, "Missing JSON-RPC method");
-  else if (body.method === "initialize") response = json(id, { protocolVersion: "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "com.mikhmoai/website", version: "1.0.0" } });
-  else if (body.method === "notifications/initialized") return new NextResponse(null, { status: 202, headers: cors });
-  else if (body.method === "tools/list") response = json(id, { tools });
-  else if (body.method === "tools/call") {
-    const name = body.params?.name;
-    const input = body.params?.arguments ?? {};
-    if (name === "get_site_overview") response = json(id, { content: [{ type: "text", text: JSON.stringify(overview) }] });
-    else if (name === "list_downloads") {
-      const platform = typeof input.platform === "string" ? input.platform : "all";
-      response = json(id, { content: [{ type: "text", text: JSON.stringify(downloads.filter((item) => platform === "all" || item.platform === platform)) }] });
-    } else response = error(id, `Unknown tool: ${name ?? ""}`);
-  } else response = error(id, `Unsupported method: ${body.method}`);
-  return NextResponse.json(response, { headers: { ...cors, "MCP-Protocol-Version": "2025-06-18" } });
+  const declaredLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declaredLength) && declaredLength > 32_768) return NextResponse.json(rpcError(null, -32600, "Request body exceeds 32768 bytes"), { status: 413, headers: cors });
+  const rawBody = await request.text();
+  if (new TextEncoder().encode(rawBody).byteLength > 32_768) return NextResponse.json(rpcError(null, -32600, "Request body exceeds 32768 bytes"), { status: 413, headers: cors });
+  let body: unknown;
+  try {
+    body = JSON.parse(rawBody);
+  } catch {
+    return NextResponse.json(rpcError(null, -32700, "Parse error"), { status: 400, headers: cors });
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json(rpcError(null, -32600, "Invalid Request"), { status: 400, headers: cors });
+  const message = body as { jsonrpc?: unknown; id?: unknown; method?: unknown; params?: unknown };
+  const id = isValidId(message.id) ? message.id : null;
+  if (message.jsonrpc !== "2.0" || typeof message.method !== "string" || ("id" in message && !isValidId(message.id))) {
+    return NextResponse.json(rpcError(id, -32600, "Invalid Request"), { status: 400, headers: cors });
+  }
+
+  if (message.method === "notifications/initialized" && !("id" in message)) return new NextResponse(null, { status: 202, headers: cors });
+  if (message.method === "initialize") {
+    return NextResponse.json(json(id, { protocolVersion: MCP_PROTOCOL_VERSION, capabilities: { tools: { listChanged: false } }, serverInfo: { name: MCP_SERVER_NAME, version: MCP_SERVER_VERSION }, instructions: MCP_INSTRUCTIONS }), { headers: { ...cors, "MCP-Protocol-Version": MCP_PROTOCOL_VERSION } });
+  }
+  if (message.method === "ping") return NextResponse.json(json(id, {}), { headers: { ...cors, "MCP-Protocol-Version": MCP_PROTOCOL_VERSION } });
+  if (message.method === "tools/list") return NextResponse.json(json(id, { tools: publicMcpTools }), { headers: { ...cors, "MCP-Protocol-Version": MCP_PROTOCOL_VERSION } });
+  if (message.method === "tools/call") {
+    const params = message.params;
+    if (!params || typeof params !== "object" || Array.isArray(params)) return NextResponse.json(rpcError(id, -32602, "Invalid params"), { headers: cors });
+    const call = params as { name?: unknown; arguments?: unknown };
+    if (typeof call.name !== "string" || !publicMcpTools.some((tool) => tool.name === call.name) || (call.arguments !== undefined && (!call.arguments || typeof call.arguments !== "object" || Array.isArray(call.arguments)))) {
+      return NextResponse.json(rpcError(id, -32602, "Invalid tool name or arguments"), { headers: cors });
+    }
+    const result = executePublicTool(call.name, (call.arguments ?? {}) as Record<string, unknown>);
+    return NextResponse.json(json(id, result), { headers: { ...cors, "MCP-Protocol-Version": MCP_PROTOCOL_VERSION } });
+  }
+  if (!("id" in message)) return new NextResponse(null, { status: 202, headers: cors });
+  return NextResponse.json(rpcError(id, -32601, `Method not found: ${message.method}`), { headers: cors });
 }

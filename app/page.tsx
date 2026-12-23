@@ -29,6 +29,7 @@ import { useState } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import DesktopDownloadModal from "@/components/ui/DesktopDownloadModal";
 import { GlobalImpact } from "@/components/analytics/GlobalImpact";
+import { BRAND_DESCRIPTION } from "@/lib/brand";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -46,10 +47,10 @@ export default function Home() {
           alternateName: "MikhmonPro",
           applicationCategory: "NetworkApplication",
           operatingSystem: "Android, Windows 10, Windows 11, macOS, Linux",
-          description: "MikroTik Hotspot and Monitoring with AI : suite multiplateforme pour Hotspot, RADIUS, multi-site, VPN, topologie, monitoring et déploiement automatisé.",
+          description: BRAND_DESCRIPTION,
           url: "https://mikhmoai.com",
           image: "https://mikhmoai.com/og-image.png",
-          author: { "@type": "Organization", name: "Moailte Studio" },
+          author: { "@type": "Organization", name: "Moailte Studio", alternateName: "J+Services" },
           offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", availability: "https://schema.org/InStock" },
           featureList: ["Gestion Hotspot MikroTik", "Application Desktop Windows, macOS et Linux", "Topologie réseau interactive", "Génération de vouchers", "Monitoring en temps réel", "Accès VPN et SSH", "Compatible RouterOS v6 et v7"],
         },

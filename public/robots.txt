@@ -2,8 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-# Content-Signal: search=yes, ai-train=no
-Content-Signal: search=yes, ai-train=no
+# Content-Signal: search=yes, ai-train=yes
+Content-Signal: search=yes, ai-train=yes
 
 Sitemap: https://mikhmoai.com/sitemap.xml
 Host: https://mikhmoai.com

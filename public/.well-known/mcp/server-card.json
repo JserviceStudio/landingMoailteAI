@@ -7,7 +7,7 @@
     "title": "MikhmoAI Website Agent Server",
     "version": "1.0.0"
   },
-  "description": "Read-only agent access to MikhmoAI products, downloads, support pages and business information.",
+  "description": "Read-only access to official MikhmoAI products, solutions, guides, downloads and public business information.",
   "iconUrl": "https://mikhmoai.com/icon.png",
   "documentationUrl": "https://mikhmoai.com/about",
   "transport": {
@@ -22,20 +22,39 @@
   "tools": [
     {
       "name": "get_site_overview",
-      "title": "Get MikhmoAI site overview",
-      "description": "Return official MikhmoAI business, product and contact information.",
-      "inputSchema": { "type": "object", "properties": {} }
+      "title": "Présentation de MikhmoAI",
+      "description": "Retourne les informations officielles publiques sur MikhmoAI et ses produits.",
+      "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
     },
     {
       "name": "list_downloads",
-      "title": "List MikhmoAI downloads",
-      "description": "Return official download pages and platform links.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "platform": { "type": "string", "enum": ["android", "windows", "linux", "mac", "all"] }
-        }
-      }
+      "title": "Téléchargements MikhmoAI",
+      "description": "Liste les pages et liens officiels de téléchargement.",
+      "inputSchema": { "type": "object", "properties": { "platform": { "type": "string", "enum": ["android", "windows", "linux", "mac", "all"] } }, "additionalProperties": false }
+    },
+    {
+      "name": "recommend_solution",
+      "title": "Trouver une solution",
+      "description": "Associe un besoin et du matériel à une solution publique MikhmoAI, sa page et une première étape.",
+      "inputSchema": { "type": "object", "properties": { "need": { "type": "string", "minLength": 2, "maxLength": 200 }, "material": { "type": "string", "maxLength": 200 }, "country": { "type": "string", "maxLength": 80 } }, "required": ["need"], "additionalProperties": false }
+    },
+    {
+      "name": "search_guides",
+      "title": "Rechercher des guides",
+      "description": "Recherche les articles publics MikhmoAI par titre, résumé et mots-clés.",
+      "inputSchema": { "type": "object", "properties": { "query": { "type": "string", "minLength": 2, "maxLength": 160 }, "limit": { "type": "integer", "minimum": 1, "maximum": 10 } }, "required": ["query"], "additionalProperties": false }
+    },
+    {
+      "name": "get_guide",
+      "title": "Lire un guide",
+      "description": "Retourne le contenu et l’adresse d’un guide public identifié par son slug.",
+      "inputSchema": { "type": "object", "properties": { "slug": { "type": "string", "minLength": 1, "maxLength": 120 } }, "required": ["slug"], "additionalProperties": false }
+    },
+    {
+      "name": "get_getting_started",
+      "title": "Premiers pas",
+      "description": "Présente les premières étapes publiques pour découvrir MikhmoAI et ses guides.",
+      "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
     }
   ]
 }

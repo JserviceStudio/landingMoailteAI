@@ -36,8 +36,9 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <SeoLayout>
       <JsonLd data={[
-        { "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.description, datePublished: post.publishedAt, dateModified: post.publishedAt, inLanguage: "fr-FR", mainEntityOfPage: url, image: "https://mikhmoai.com/og-image.png", author: { "@type": "Organization", name: "MikhmoAI" }, publisher: { "@type": "Organization", name: "Moailte Studio", logo: { "@type": "ImageObject", url: "https://mikhmoai.com/icon.png" } } },
+        { "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.description, datePublished: post.publishedAt, dateModified: post.updatedAt ?? post.publishedAt, inLanguage: "fr-FR", mainEntityOfPage: url, image: "https://mikhmoai.com/og-image.png", author: { "@type": "Organization", name: "Moailte Studio", alternateName: "J+Services" }, publisher: { "@type": "Organization", name: "Moailte Studio", alternateName: "J+Services", logo: { "@type": "ImageObject", url: "https://mikhmoai.com/icon.png" } } },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: "https://mikhmoai.com" }, { "@type": "ListItem", position: 2, name: "Guides MikroTik", item: "https://mikhmoai.com/blog" }, { "@type": "ListItem", position: 3, name: post.title, item: url }] },
+        ...(post.slug === "vendre-tickets-wifi-mobile-money" ? [{ "@context": "https://schema.org", "@type": "HowTo", name: post.title, description: post.description, inLanguage: "fr-FR", step: post.sections.map((section) => ({ "@type": "HowToStep", name: section.title, text: section.paragraphs.join(" ") })) }] : []),
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: post.faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) },
       ]} />
       <main>
@@ -49,6 +50,7 @@ export default async function BlogPostPage({ params }: Props) {
             <p className="mt-7 text-xl text-muted-foreground sm:text-2xl">{post.intro}</p>
             <div className="mt-7 flex flex-wrap gap-4 text-sm font-bold text-muted-foreground">
               <span>Publié le {new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(new Date(post.publishedAt))}</span>
+              {post.updatedAt && <><span>•</span><span>Mis à jour le {new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(new Date(post.updatedAt))}</span></>}
               <span>•</span>
               <span>{post.readingTime} de lecture</span>
             </div>
@@ -59,6 +61,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <h2 className="text-3xl font-black tracking-tight sm:text-4xl">{section.title}</h2>
                 <div className="mt-6 space-y-5 text-lg text-muted-foreground">{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
                 {section.bullets && <div className="mt-8"><FeatureList items={section.bullets} /></div>}
+                {section.table && <div className="mt-8 overflow-x-auto rounded-2xl border border-border/60"><table className="w-full min-w-[420px] border-collapse text-left text-sm sm:text-base"><thead className="bg-muted/50"><tr>{section.table.headers.map((header) => <th key={header} scope="col" className="px-4 py-3 font-black">{header}</th>)}</tr></thead><tbody>{section.table.rows.map((row) => <tr key={row[0]} className="border-t border-border/50">{row.map((cell, index) => <td key={`${row[0]}-${index}`} className="px-4 py-3 text-muted-foreground">{cell}</td>)}</tr>)}</tbody></table></div>}
               </section>
             ))}
             <section className="border-t border-border/50 py-11">

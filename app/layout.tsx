@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     default: "MikhmoAI — Suite MikroTik tout-en-un",
     template: "%s | MikhmoAI",
   },
-  description: "MikhmoAI (MikroTik Hotspot and Monitoring with AI) automatise Hotspot, RADIUS, multi-site, VPN, monitoring et déploiement de services MikroTik sur mobile et ordinateur.",
+  description: BRAND_DESCRIPTION,
   keywords: ["MikroTik", "Mikhmon", "Hotspot", "Voucher", "SaaS", "VPN", "Android", "Gestion Réseau"],
   authors: [{ name: "J+Services" }],
   creator: "Moailte Studio",
@@ -96,6 +96,7 @@ import { LanguageProvider } from "@/components/i18n/LanguageContext";
 import MetaPixel from "@/components/analytics/MetaPixel";
 import AttributionLinkDecorator from "@/components/analytics/AttributionLinkDecorator";
 import WebMcpTools from "@/components/agents/WebMcpTools";
+import { BRAND_DESCRIPTION } from "@/lib/brand";
 
 export default function RootLayout({
   children,

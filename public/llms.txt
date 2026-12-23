@@ -2,6 +2,13 @@
 
 > MikhmoAI (MikroTik Hotspot and Monitoring with AI) helps network technicians, hotspot operators and WiFi providers manage MikroTik networks, vouchers, VPN access, monitoring and Mobile Money sales.
 
+## Who it helps and what it solves
+
+- Network technicians: manage and monitor MikroTik routers, Hotspots, RADIUS, VPN access and network topology.
+- WiFi zone operators: create and track Hotspot vouchers, manage stock, and sell WiFi access through TiketMOMO and Mobile Money.
+- Beginners: follow the public guides to add a router, prepare vouchers, configure a shop and understand the MikhmonV8 dashboard.
+- Start with the matching solution page, then open its related guide when you need steps: https://mikhmoai.com/solutions and https://mikhmoai.com/blog.
+
 ## Official pages
 
 - Home: https://mikhmoai.com/
@@ -12,6 +19,7 @@
 - Starlink monitoring: https://mikhmoai.com/starlink
 - Solutions: https://mikhmoai.com/solutions
 - Guides: https://mikhmoai.com/blog
+- Full guide text: https://mikhmoai.com/llms-full.txt
 - Privacy: https://mikhmoai.com/privacy
 - Terms: https://mikhmoai.com/terms
 

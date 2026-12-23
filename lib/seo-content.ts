@@ -2,6 +2,7 @@ export type ContentSection = {
   title: string;
   paragraphs: string[];
   bullets?: string[];
+  table?: { headers: string[]; rows: string[][] };
 };
 
 export type SeoPage = {
@@ -356,7 +357,7 @@ export const solutionPages: SeoPage[] = [
   },
 ];
 
-export type BlogPost = SeoPage & { publishedAt: string; readingTime: string };
+export type BlogPost = SeoPage & { publishedAt: string; updatedAt?: string; readingTime: string };
 
 export const blogPosts: BlogPost[] = [
   {
@@ -489,9 +490,10 @@ export const blogPosts: BlogPost[] = [
     metaTitle: "Vendre ticket WiFi Mobile Money : guide TiketMOMO",
     description: "Guide complet pour vendre des tickets WiFi MikroTik par Mobile Money avec TiketMOMO, de l’installation à la boutique prête à vendre.",
     eyebrow: "Guide TiketMOMO",
-    intro: "Vous voulez vendre vos codes WiFi sans imprimer des tickets et sans attendre un revendeur ? Voici le parcours simple pour passer de zéro à une boutique TiketMOMO prête à vendre.",
+    intro: "Oui, vous pouvez vendre des codes WiFi par Mobile Money sans attendre un revendeur : TiketMOMO relie la boutique, les forfaits et le routeur MikroTik. Voici les étapes pour préparer la vente et remettre le code après validation du paiement.",
     keywords: ["vendre ticket wifi mobile money", "paiement mobile money mikrotik", "vente voucher wifi automatique", "mikhmon paiement en ligne"],
     publishedAt: "2026-10-10",
+    updatedAt: "2026-12-23",
     readingTime: "9 min",
     sections: [
       { title: "1. Installer MikhmoAI et choisir la licence", paragraphs: ["Commencez par installer l’application MikhmoAI, créer votre compte puis acheter votre licence sur store.mikhmoai.com. TiketMOMO suffit pour vendre des tickets ; MikhmoAI Pro est recommandé si vous voulez aussi gérer le routeur à distance avec le VPN."], bullets: ["TiketMOMO : vente de tickets et boutique en ligne", "MikhmoAI Pro : TiketMOMO, VPN et fonctions avancées", "Achat sur store.mikhmoai.com"] },
@@ -514,10 +516,11 @@ export const blogPosts: BlogPost[] = [
     intro: "Le pays de la boutique est un réglage critique : il détermine les opérateurs Mobile Money, l’indicatif et l’expérience de paiement que verra l’acheteur.",
     keywords: ["paiement wifi MTN Moov Orange", "portail captif paiement MTN Moov", "Wave wifi", "Celtiis", "TiketMOMO pays boutique"],
     publishedAt: "2026-10-10",
+    updatedAt: "2026-12-23",
     readingTime: "6 min",
     sections: [
       { title: "Où régler le pays", paragraphs: ["Dans l’application MikhmoAI, ouvrez la configuration de la boutique puis choisissez Pays de la boutique. Ce réglage doit correspondre au pays réel de la WiFi zone."] },
-      { title: "Opérateurs affichés par pays", paragraphs: ["L’acheteur ne choisit pas son pays. TiketMOMO affiche automatiquement les opérateurs associés à la boutique."], bullets: ["Bénin : MTN, Moov, Celtiis", "Côte d’Ivoire : MTN, Moov, Orange, Wave", "Sénégal : Orange, Free, Wave", "Burkina Faso : Orange, Moov, Wave", "Togo : Togocom, Moov", "Congo : MTN"] },
+      { title: "Opérateurs affichés par pays", paragraphs: ["L’acheteur ne choisit pas son pays. TiketMOMO affiche automatiquement les opérateurs associés à la boutique."], table: { headers: ["Pays", "Opérateurs listés"], rows: [["Bénin", "MTN, Moov, Celtiis"], ["Côte d’Ivoire", "MTN, Moov, Orange, Wave"], ["Sénégal", "Orange, Free, Wave"], ["Burkina Faso", "Orange, Moov, Wave"], ["Togo", "Togocom, Moov"], ["Congo", "MTN"]] } },
       { title: "L’erreur classique", paragraphs: ["Si une boutique béninoise est réglée sur Côte d’Ivoire, elle peut proposer des opérateurs ivoiriens et les ventes peuvent échouer. En cas de paiement refusé, vérifiez ce réglage avant de modifier le routeur."] },
     ],
     faq: [
