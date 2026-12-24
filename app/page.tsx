@@ -106,16 +106,6 @@ export default function Home() {
       {/* --- ELITE HERO SECTION --- */}
       <MotionSection className="flex min-h-0 flex-col items-center gap-10 px-4 pb-16 pt-8 relative sm:gap-12 sm:px-6 sm:pt-12 lg:min-h-[90vh] lg:flex-row lg:gap-20 lg:px-8 lg:pb-32 lg:pt-24" aria-labelledby="hero-title-main">
         <div className="flex-1 space-y-8 text-center lg:text-left z-10" role="region" aria-label="Hero section">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-black uppercase tracking-[0.25em] shadow-sm backdrop-blur-md"
-            role="status"
-            aria-live="polite"
-          >
-            <div className="w-2 h-2 bg-primary rounded-full animate-pulse" aria-hidden="true" />
-            <span>{t("hero.badge")}</span>
-          </motion.div>
 
           <div className="space-y-6" role="group" aria-label="Primary information">
             <h1 className="text-[clamp(2.5rem,8vw,7.5rem)] font-black tracking-tighter leading-[0.9] text-foreground font-heading uppercase italic text-balance lg:leading-[0.8]" id="hero-title-main">
@@ -251,19 +241,19 @@ export default function Home() {
         </motion.div>
       </MotionSection>
 
-      <MotionSection className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24" aria-labelledby="tiketmomo-title">
+      <MotionSection className="px-2 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24" aria-labelledby="tiketmomo-title">
         <div className="mx-auto max-w-7xl overflow-hidden rounded-[1.5rem] border border-yellow-400/35 bg-[#070707] text-white shadow-[0_50px_120px_-55px_rgba(250,204,21,0.85)] sm:rounded-[2rem]">
-          <div className="grid items-start gap-8 p-5 sm:gap-10 sm:p-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:p-14 xl:p-16">
+          <div className="grid items-start gap-8 p-4 sm:gap-10 sm:p-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:p-14 xl:p-16">
             <div className="flex min-w-0 flex-col gap-8 lg:gap-10">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-yellow-300/40 bg-yellow-400/15 px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-yellow-200">
                   <Wallet className="h-4 w-4" aria-hidden="true" />
                   Tiket<span className="text-yellow-300">MOMO</span>
                 </div>
-                <h2 id="tiketmomo-title" className="mt-6 max-w-4xl text-4xl font-black leading-none sm:text-6xl lg:text-7xl">
+                <h2 id="tiketmomo-title" className="mt-6 max-w-4xl text-[1.9rem] font-black leading-[1.05] text-balance sm:text-6xl sm:leading-none lg:text-7xl">
                   Vendez votre WiFi par <span className="text-yellow-300">Mobile Money</span>, automatiquement.
                 </h2>
-                <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/72 sm:text-xl">
+                <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/72 sm:mt-6 sm:text-xl">
                   Le client paie depuis son téléphone et reçoit son code WiFi tout de suite. Plus besoin d’imprimer chaque ticket, de courir après la caisse ou d’arrêter les ventes quand le vendeur est absent.
                 </p>
               </div>
@@ -274,10 +264,12 @@ export default function Home() {
                   { title: "Code instantané", text: "Le ticket WiFi s’affiche après validation du paiement Mobile Money.", icon: Ticket },
                   { title: "Stock suivi", text: "Chaque vente est rattachée au bon routeur et visible dans les rapports.", icon: Coins },
                 ].map((item) => (
-                  <div key={item.title} className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 sm:p-5">
-                    <item.icon className="h-7 w-7 text-yellow-300" aria-hidden="true" />
-                    <h3 className="mt-4 text-lg font-black sm:text-xl">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/65">{item.text}</p>
+                  <div key={item.title} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-3.5 sm:block sm:p-5">
+                    <item.icon className="mt-0.5 h-6 w-6 shrink-0 text-yellow-300 sm:h-7 sm:w-7" aria-hidden="true" />
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-black sm:mt-4 sm:text-xl">{item.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-white/70 sm:mt-2 sm:text-white/65">{item.text}</p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -295,26 +287,26 @@ export default function Home() {
             </div>
 
             <div className="min-w-0 space-y-4 sm:space-y-5">
-              <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.07] p-5 sm:p-6">
+              <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.07] p-4 sm:p-6">
                 <p className="text-xs font-black uppercase tracking-[0.18em] text-yellow-200">Pensé pour vendre simplement</p>
                 <h3 className="mt-3 text-2xl font-black sm:text-3xl">Tout le parcours dans un seul espace.</h3>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   {["Paiement Mobile Money", "Code WiFi instantané", "Stock synchronisé", "Suivi des ventes"].map((label) => (
-                    <div key={label} className="rounded-2xl bg-black/25 p-4 text-sm font-bold text-white/80">
+                    <div key={label} className="rounded-2xl bg-black/25 p-3 text-sm font-bold text-white/80 sm:p-4">
                       <span className="mr-2 text-yellow-300" aria-hidden="true">✓</span>{label}
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.07] p-5 sm:p-6">
+              <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.07] p-4 sm:p-6">
                 <div className="flex items-start gap-3">
                   <ReceiptText className="h-6 w-6 text-yellow-300" aria-hidden="true" />
                   <h3 className="text-xl font-black sm:text-2xl">Parcours acheteur en 4 étapes</h3>
                 </div>
                 <ol className="mt-5 space-y-3 text-white/72">
                   {["Il se connecte au WiFi et ouvre le portail captif.", "Il choisit un forfait, par exemple 100 F - 2 heures.", "Il paie par Mobile Money depuis son téléphone.", "Son code WiFi s’affiche et il se connecte."].map((step, index) => (
-                    <li key={step} className="flex items-start gap-3 rounded-2xl bg-black/20 p-4">
+                    <li key={step} className="flex items-start gap-3 rounded-2xl bg-black/20 p-3 sm:p-4">
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-yellow-300 text-sm font-black text-black">{index + 1}</span>
                       <span>{step}</span>
                     </li>
@@ -392,9 +384,9 @@ export default function Home() {
         </div>
       </MotionSection>
 
-      <MotionSection className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24" aria-labelledby="webapp-title">
+      <MotionSection className="px-2 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24" aria-labelledby="webapp-title">
         <div className="mx-auto max-w-7xl overflow-hidden rounded-[1.5rem] border border-sky-400/20 bg-white text-slate-950 shadow-[0_45px_120px_-70px_rgba(14,165,233,0.7)] dark:rounded-[2rem] dark:bg-[#090d12] dark:text-white sm:rounded-[2rem]">
-          <div className="grid gap-8 p-5 sm:gap-10 sm:p-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:p-14 xl:p-16">
+          <div className="grid gap-8 p-4 sm:gap-10 sm:p-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:p-14 xl:p-16">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-sky-600 dark:text-sky-200">
                 <Globe className="h-4 w-4" aria-hidden="true" />
@@ -453,7 +445,7 @@ export default function Home() {
 
       {/* --- AI MOAILTE EXPERIENCE --- */}
       <MotionSection id="ai" className="py-16 lg:py-24" aria-labelledby="ai-subtitle">
-        <div className="relative glass p-6 sm:p-12 lg:p-20 xl:p-28 rounded-[3rem] sm:rounded-[4.5rem] lg:rounded-[5.5rem] border-border bg-gradient-to-br from-primary/5 via-transparent to-accent/5 overflow-hidden" role="region" aria-label="AI Section">
+        <div className="relative glass px-4 py-8 sm:p-12 lg:p-20 xl:p-28 rounded-[2rem] sm:rounded-[4.5rem] lg:rounded-[5.5rem] border-border bg-gradient-to-br from-primary/5 via-transparent to-accent/5 overflow-hidden" role="region" aria-label="AI Section">
           <BrainCircuit className="absolute -right-20 -bottom-20 w-[30rem] h-[30rem] opacity-[0.03] text-primary rotate-12" aria-hidden="true" />
 
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-24 relative z-10" role="group" aria-label="AI Content">
@@ -484,11 +476,11 @@ export default function Home() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8" role="list" aria-label="AI features">
-                <div className="p-6 sm:p-8 lg:p-10 bg-muted/20 border border-border rounded-[2rem] sm:rounded-[3rem] group hover:bg-muted/40 transition-colors duration-500" role="listitem">
+                <div className="p-4 sm:p-8 lg:p-10 bg-muted/20 border border-border rounded-[1.5rem] sm:rounded-[3rem] group hover:bg-muted/40 transition-colors duration-500" role="listitem">
                   <h4 className="font-black text-xl sm:text-2xl mb-3 tracking-tight">{t("ai.feature_tickets_title")}</h4>
                   <p className="text-muted-foreground text-base sm:text-lg font-medium leading-snug">{t("ai.feature_tickets_desc")}</p>
                 </div>
-                <div className="p-6 sm:p-8 lg:p-10 bg-muted/20 border border-border rounded-[2rem] sm:rounded-[3rem] group hover:bg-muted/40 transition-colors duration-500" role="listitem">
+                <div className="p-4 sm:p-8 lg:p-10 bg-muted/20 border border-border rounded-[1.5rem] sm:rounded-[3rem] group hover:bg-muted/40 transition-colors duration-500" role="listitem">
                   <h4 className="font-black text-xl sm:text-2xl mb-3 tracking-tight">{t("ai.feature_maint_title")}</h4>
                   <p className="text-muted-foreground text-base sm:text-lg font-medium leading-snug">{t("ai.feature_maint_desc")}</p>
                 </div>
