@@ -96,6 +96,7 @@ import { LanguageProvider } from "@/components/i18n/LanguageContext";
 import MetaPixel from "@/components/analytics/MetaPixel";
 import AttributionLinkDecorator from "@/components/analytics/AttributionLinkDecorator";
 import WebMcpTools from "@/components/agents/WebMcpTools";
+import DownloadStartedToast from "@/components/ui/DownloadStartedToast";
 import { BRAND_DESCRIPTION } from "@/lib/brand";
 
 export default function RootLayout({
@@ -117,6 +118,7 @@ export default function RootLayout({
             <AttributionLinkDecorator />
             <WebMcpTools />
             {children}
+            <DownloadStartedToast />
           </LanguageProvider>
         </ThemeProvider>
       </body>
